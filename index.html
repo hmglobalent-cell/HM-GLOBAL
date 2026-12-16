@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HM GLOBAL — Online Shop | Electronics, Fashion, Home &amp; More</title>
+<meta name="description" content="HM GLOBAL online shop — electronics, fashion, home essentials and everyday products at honest prices. Cash on delivery across Bangladesh.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23f57224'/><text x='50' y='68' font-size='52' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'>HM</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ TOP BAR ============ -->
+<div class="topbar">
+  <div class="wrap topbar-inner">
+    <span>Save more on app — free delivery over ৳1,000</span>
+    <nav>
+      <a href="#help">Help</a>
+      <a href="#track">Track order</a>
+      <a href="#sell">Sell on HM GLOBAL</a>
+    </nav>
+  </div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top">
+      <span class="logo-mark">HM</span>
+      <span class="logo-text"><strong>HM GLOBAL</strong><em>Online Shop</em></span>
+    </a>
+
+    <div class="searchbar">
+      <input type="search" id="searchInput" placeholder="Search in HM GLOBAL…" aria-label="Search products">
+      <button class="search-btn" id="searchBtn" aria-label="Search">Search</button>
+    </div>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="cartBtn" aria-label="Cart">
+        <span class="icon">🛒</span>
+        <span class="icon-label">Cart</span>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+      <button class="icon-btn burger" id="burger" aria-label="Menu" aria-expanded="false">
+        <span class="icon">☰</span>
+        <span class="icon-label">Menu</span>
+      </button>
+    </div>
+  </div>
+
+  <nav class="cat-nav" id="catNav">
+    <div class="wrap cat-nav-inner" id="catNavInner"></div>
+  </nav>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <aside class="cat-list" id="catList" aria-label="Categories"></aside>
+
+    <div class="hero-banner" id="heroBanner">
+      <div class="banner-slide active" data-slide="0">
+        <p class="banner-tag">Mega Sale · Ends Sunday</p>
+        <h1>Up to <span class="hi">60% off</span> on everyday essentials</h1>
+        <p class="banner-sub">Electronics, fashion, home &amp; kitchen — delivered to your door with cash on delivery.</p>
+        <button class="btn btn-light" data-goto="electronics">Shop electronics</button>
+      </div>
+      <div class="banner-slide" data-slide="1">
+        <p class="banner-tag">New arrivals</p>
+        <h1>Fresh stock, <span class="hi">honest prices</span></h1>
+        <p class="banner-sub">Handpicked products, checked before they ship, 7-day easy return.</p>
+        <button class="btn btn-light" data-goto="fashion">Shop fashion</button>
+      </div>
+      <div class="banner-slide" data-slide="2">
+        <p class="banner-tag">Free delivery</p>
+        <h1>On every order over <span class="hi">৳1,000</span></h1>
+        <p class="banner-sub">All 64 districts. Pay when the parcel reaches your hand.</p>
+        <button class="btn btn-light" data-goto="home">Shop home</button>
+      </div>
+      <div class="banner-dots" id="bannerDots"></div>
+    </div>
+
+    <aside class="hero-side">
+      <div class="promo-card">
+        <strong>Cash on delivery</strong>
+        <p>Pay only when your parcel arrives.</p>
+      </div>
+      <div class="promo-card">
+        <strong>7-day returns</strong>
+        <p>Changed your mind? Send it back.</p>
+      </div>
+      <div class="promo-card accent">
+        <strong>24/7 support</strong>
+        <p>Hotline 16247 · WhatsApp</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ FLASH SALE ============ -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head row">
+      <div>
+        <h2>⚡ Flash sale</h2>
+        <p>Limited stock at these prices</p>
+      </div>
+      <div class="countdown" id="countdown" aria-label="Time left">
+        <span id="cdH">00</span>:<span id="cdM">00</span>:<span id="cdS">00</span>
+      </div>
+    </div>
+    <div class="grid grid-6" id="flashGrid"></div>
+  </div>
+</section>
+
+<!-- ============ CATEGORY SHORTCUTS ============ -->
+<section class="section section-tint">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Shop by category</h2>
+      <p>Everything from phones to kitchenware, sorted so you can find it fast.</p>
+    </div>
+    <div class="cat-cards" id="catCards"></div>
+  </div>
+</section>
+
+<!-- ============ MAIN CATALOG ============ -->
+<section class="section" id="catalog">
+  <div class="wrap">
+    <div class="section-head row">
+      <div>
+        <h2 id="catalogTitle">All products</h2>
+        <p id="catalogCount">—</p>
+      </div>
+      <div class="catalog-controls">
+        <label class="sr-only" for="sortSelect">Sort</label>
+        <select id="sortSelect">
+          <option value="popular">Sort: Popular</option>
+          <option value="low">Price: Low to High</option>
+          <option value="high">Price: High to Low</option>
+          <option value="rating">Top rated</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="chips" id="chips"></div>
+    <div class="grid grid-5" id="productGrid"></div>
+    <p class="empty" id="emptyState" hidden>No products match your search. Try another word or clear the filters.</p>
+  </div>
+</section>
+
+<!-- ============ TRUST ============ -->
+<section class="section section-dark">
+  <div class="wrap">
+    <div class="trust-grid">
+      <div><span class="t-icon">🚚</span><h3>Fast delivery</h3><p>1–3 days inside Dhaka, 3–5 days nationwide.</p></div>
+      <div><span class="t-icon">💵</span><h3>Cash on delivery</h3><p>No advance payment needed for orders under ৳20,000.</p></div>
+      <div><span class="t-icon">↩️</span><h3>Easy returns</h3><p>7 days to change your mind on unused items.</p></div>
+      <div><span class="t-icon">✅</span><h3>Checked stock</h3><p>Every parcel inspected before it leaves our warehouse.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SELL WITH US ============ -->
+<section class="section" id="sell">
+  <div class="wrap sell-grid">
+    <div>
+      <h2>Sell on HM GLOBAL</h2>
+      <p>Got a product to move? We list it, pack it, ship it and handle the customer call — you focus on stock.</p>
+      <ul class="ticks">
+        <li>Zero listing fee for your first 50 products</li>
+        <li>Payout every week, straight to your mobile wallet or bank</li>
+        <li>Free product photography at our Dhaka studio</li>
+        <li>Return handling done by us, not you</li>
+      </ul>
+      <a class="btn btn-primary" href="#contact">Apply as a seller</a>
+    </div>
+    <aside class="seller-card">
+      <h3>Why sellers stay</h3>
+      <dl>
+        <div><dt>1,400+</dt><dd>Active sellers</dd></div>
+        <div><dt>92%</dt><dd>Orders delivered on time</dd></div>
+        <div><dt>48h</dt><dd>Average payout release</dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section section-tint" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <h2>Need help?</h2>
+      <p>Questions about an order, a delivery or a return — reach us any time.</p>
+      <ul class="contact-list">
+        <li><strong>Hotline</strong> <a href="tel:16247">16247</a> (9am–9pm, every day)</li>
+        <li><strong>WhatsApp</strong> <a href="tel:+8801700000000">+880 1700-000000</a></li>
+        <li><strong>Email</strong> <a href="mailto:support@hmglobal.shop">support@hmglobal.shop</a></li>
+        <li><strong>Office</strong> Level 4, Plot 12, Gulshan Avenue, Dhaka 1212</li>
+      </ul>
+    </div>
+    <form class="contact-form" id="contactForm" novalidate>
+      <div class="field">
+        <label for="name">Your name</label>
+        <input type="text" id="name" name="name" placeholder="Full name" required>
+      </div>
+      <div class="field">
+        <label for="phone">Phone</label>
+        <input type="tel" id="phone" name="phone" placeholder="01XXXXXXXXX" required>
+      </div>
+      <div class="field">
+        <label for="message">How can we help?</label>
+        <textarea id="message" name="message" rows="4" placeholder="Order number, product or question" required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Send message</button>
+      <p class="form-note" id="formNote"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="logo logo-footer">
+        <span class="logo-mark">HM</span>
+        <span class="logo-text"><strong>HM GLOBAL</strong><em>Online Shop</em></span>
+      </div>
+      <p>Your everyday marketplace — electronics, fashion, home and more, delivered across Bangladesh.</p>
+    </div>
+    <div>
+      <h4>Shop</h4>
+      <a href="#catalog">All products</a>
+      <a href="#catalog">Flash sale</a>
+      <a href="#sell">Sell with us</a>
+    </div>
+    <div>
+      <h4>Support</h4>
+      <a href="#contact">Contact us</a>
+      <a href="#track">Track order</a>
+      <a href="#help">Returns &amp; refunds</a>
+    </div>
+    <div>
+      <h4>Follow</h4>
+      <a href="#top">Facebook</a>
+      <a href="#top">Instagram</a>
+      <a href="#top">YouTube</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>&copy; <span id="year"></span> HM GLOBAL. All rights reserved.</p>
+    <p>Visa · Mastercard · bKash · Nagad · Cash on delivery</p>
+  </div>
+</footer>
+
+<!-- ============ CART DRAWER ============ -->
+<div class="drawer-overlay" id="drawerOverlay" hidden></div>
+<aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Shopping cart">
+  <header class="drawer-head">
+    <h3>Your cart</h3>
+    <button class="close-btn" id="cartClose" aria-label="Close cart">✕</button>
+  </header>
+  <div class="drawer-body" id="cartItems"></div>
+  <footer class="drawer-foot">
+    <div class="row-between"><span>Subtotal</span><strong id="cartSubtotal">৳0</strong></div>
+    <div class="row-between muted"><span>Delivery</span><span id="cartShipping">৳0</span></div>
+    <div class="row-between total"><span>Total</span><strong id="cartTotal">৳0</strong></div>
+    <button class="btn btn-primary btn-block" id="checkoutBtn">Proceed to checkout</button>
+    <p class="drawer-note">Demo store — checkout is not connected to a payment system yet.</p>
+  </footer>
+</aside>
+
+<!-- ============ PRODUCT MODAL ============ -->
+<div class="modal-overlay" id="modalOverlay" hidden>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Product details">
+    <button class="close-btn modal-close" id="modalClose" aria-label="Close">✕</button>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- ============ TOAST ============ -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
